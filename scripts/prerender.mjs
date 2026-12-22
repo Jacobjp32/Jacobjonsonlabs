@@ -108,7 +108,7 @@ const worksFor = (url, lang) => {
   };
 };
 
-const { render } = await import(pathToFileURL(path.resolve("node_modules/.ssr/entry-server.js")).href);
+const { render } = await import(pathToFileURL(path.resolve(".ssr/entry-server.js")).href);
 
 const template = await readFile(path.join(distDir, "index.html"), "utf8");
 

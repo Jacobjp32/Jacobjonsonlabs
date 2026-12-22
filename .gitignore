@@ -8,3 +8,4 @@ dist-site-jacob.zip
 .netlify/
 .env
 .env.local
+.ssr/
