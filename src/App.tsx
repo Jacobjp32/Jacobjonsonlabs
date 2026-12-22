@@ -18,7 +18,7 @@ function LegacyRedirect({ to }: { to: string }) {
   return <Navigate to={{ pathname: to, hash: location.hash }} replace />;
 }
 
-function AppRoutes() {
+export function AppRoutes() {
   return (
     <Suspense
       fallback={

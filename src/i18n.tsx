@@ -21,8 +21,8 @@ const detectLang = (): Lang => {
   return langFromPath(window.location.pathname);
 };
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(detectLang);
+export function I18nProvider({ children, initialLang }: { children: ReactNode; initialLang?: Lang }) {
+  const [lang, setLangState] = useState<Lang>(() => initialLang ?? detectLang());
 
   const setLang = (next: Lang) => {
     setLangState(next);

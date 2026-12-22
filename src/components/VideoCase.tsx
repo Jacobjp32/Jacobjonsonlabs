@@ -6,7 +6,7 @@ import { pages } from "@/lib/routes";
 
 const bandeira = {
   anchor: "bandeira-cravada",
-  number: "01",
+  number: "02",
   videoId: "MvFCy0EIUWQ",
   poster: "/cases/bandeira-cravada-youtube.jpg",
   source: "https://www.behance.net/gallery/255859917/Bandeira-Cravada-Music-Video-VFX",
@@ -27,7 +27,7 @@ export default function VideoCase({ featured = false, reverse = false }: { featu
         <div className="flex items-center gap-4 text-primary" aria-hidden="true">
           <span className="font-sora text-sm">{bandeira.number}</span>
           <span className="h-px w-10 bg-current opacity-60" />
-          <span className="text-[10px] font-semibold uppercase tracking-[0.24em]">{t(`${copy}.marker`)}</span>
+          <span className="v3-marker">{t(`${copy}.marker`)}</span>
         </div>
         <div className={`mt-8 grid gap-7 lg:gap-x-12 ${featured ? "lg:grid-cols-[.9fr_1.1fr]" : "lg:grid-cols-2"}`}>
           <div className={`${reverse ? "lg:col-start-2" : "lg:col-start-1"} flex flex-col lg:row-start-1`}>
@@ -71,7 +71,7 @@ export default function VideoCase({ featured = false, reverse = false }: { featu
                 </button>
               )}
             </div>
-            <figcaption className="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs uppercase tracking-[0.14em] text-foreground/55">
+            <figcaption className="mt-3 flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs uppercase tracking-[0.14em] text-foreground/70">
               <span>{t(`${copy}.mediaCaption`)}</span>
               <span>{t("commercial.av.videoOnDemand")}</span>
             </figcaption>
@@ -80,7 +80,7 @@ export default function VideoCase({ featured = false, reverse = false }: { featu
             <dl className="divide-y divide-white/10 border-y border-white/10 lg:mt-8">
               {(["context", "role", "credits"] as const).map((field) => (
                 <div key={field} className="grid gap-1 py-3 sm:grid-cols-[8rem_1fr] sm:gap-2 sm:py-4">
-                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground/55">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-foreground/70">
                     {t(`commercial.av.label.${field}`)}
                   </dt>
                   <dd className="text-sm leading-6 text-foreground/80">{t(`${copy}.${field}`)}</dd>

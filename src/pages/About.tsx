@@ -6,6 +6,7 @@ import SectionHeading from "@/components/SectionHeading";
 import { useI18n } from "@/i18n";
 
 const practices = ["communication", "audiovisual", "creativeTech", "web", "automation", "appliedAi"] as const;
+const path = [1, 2, 3, 4, 5] as const;
 const stack = ["react", "typescript", "astro", "google", "appsScript", "premiere", "afterEffects", "figma"] as const;
 
 export default function About() {
@@ -14,7 +15,7 @@ export default function About() {
     <Layout page="about">
       <section className="border-b border-white/10 pt-[76px]">
         <div className="container grid gap-10 py-16 sm:py-20 lg:grid-cols-[.7fr_1.3fr] lg:py-28">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">ABOUT / JACOB JONSON</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">{t("commercial.about.eyebrow")}</p>
           <div>
             <h1 className="max-w-4xl text-balance text-4xl leading-tight sm:text-6xl">{t("commercial.about.title")}</h1>
             <p className="mt-7 max-w-3xl text-lg leading-8 text-muted-foreground">{t("commercial.about.description")}</p>
@@ -46,6 +47,20 @@ export default function About() {
           </div>
         </div>
       </section>
+      <section className="border-t border-white/10 py-20 lg:py-28">
+        <div className="container">
+          <SectionHeading eyebrow={t("commercial.about.path.eyebrow")} title={t("commercial.about.path.title")} />
+          <ol className="v3-path mt-10">
+            {path.map((step) => (
+              <li key={step}>
+                <span>{t(`commercial.about.path.${step}.when`)}</span>
+                <strong>{t(`commercial.about.path.${step}.what`)}</strong>
+                <p>{t(`commercial.about.path.${step}.text`)}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
       <section className="border-y border-white/10 bg-card/25 py-20 lg:py-28">
         <div className="container">
           <SectionHeading
@@ -59,7 +74,7 @@ export default function About() {
       <section className="py-20 lg:py-28">
         <div className="container grid gap-10 lg:grid-cols-[.65fr_1.35fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-secondary">SELECTED STACK</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-secondary">{t("commercial.about.stack.eyebrow")}</p>
             <h2 className="mt-4 text-3xl">{t("commercial.about.stack.title")}</h2>
           </div>
           <div className="grid grid-cols-2 border-l border-t border-white/10 sm:grid-cols-4">

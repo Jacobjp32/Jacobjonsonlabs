@@ -1,14 +1,20 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import Campaigns from "@/components/Campaigns";
 import FinalCta from "@/components/FinalCta";
+import Intersection from "@/components/Intersection";
 import Layout from "@/components/Layout";
 import ProcessSteps from "@/components/ProcessSteps";
 import Showreel from "@/components/Showreel";
 import { useI18n } from "@/i18n";
 import { pages } from "@/lib/routes";
 
-const proof = ["web", "automation", "audiovisual", "qa"] as const;
-const capabilities = ["web", "automation", "audiovisual"] as const;
+const capabilities = [
+  { id: "web", target: "stalpi-site" },
+  { id: "automation", target: "stalpi" },
+  { id: "audiovisual", target: "bandeira-cravada" },
+] as const;
+const path = [1, 2, 3, 4, 5] as const;
 const rescueItems = ["mobile", "forms", "performance", "seo", "deploy", "accessibility"] as const;
 const labItems = [
   { id: "creativeos", image: "/cases/creativeos-pipeline-demo.webp" },
@@ -24,14 +30,25 @@ export default function Home() {
       <section className="v2-hero">
         <div className="premium-grid v2-hero__grid" aria-hidden="true" />
         <div className="v2-hero__media" aria-hidden="true">
-          <img src="/JACOBASTRONAUTA.webp" alt="" width={1920} height={1075} />
+          <picture>
+            <source media="(max-width: 767px)" srcSet="/hero-m.webp" width={780} height={975} />
+            <img
+              src="/hero-1920.webp"
+              srcSet="/hero-1440.webp 1440w, /hero-1920.webp 1920w"
+              sizes="75vw"
+              alt=""
+              width={1920}
+              height={1075}
+              {...{ fetchpriority: "high" }}
+            />
+          </picture>
           <div className="v2-hero__media-shade" />
         </div>
         <div className="editorial-frame v2-hero__inner">
           <div className="v2-hero__meta">
             <span>JACOB JONSON LABS</span>
-            <span>CREATIVE TECHNOLOGY</span>
-            <span>REMOTE / 2026</span>
+            <span>{t("commercial.hero.meta.field")}</span>
+            <span>{t("commercial.hero.meta.place")}</span>
           </div>
           <div className="v2-hero__copy">
             <p className="v2-kicker">{t("commercial.hero.eyebrow")}</p>
@@ -54,37 +71,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-label={t("commercial.proof.label")} className="v2-proof-strip">
-        <div className="editorial-frame">
-          {proof.map((item, index) => (
-            <p key={item}>
-              <span>0{index + 1}</span>
-              {t(`commercial.proof.${item}`)}
-            </p>
-          ))}
-        </div>
-      </section>
+      <Intersection />
 
       <section className="v2-showreel" aria-labelledby="home-showreel-title">
         <Showreel />
         <div className="editorial-frame v2-showreel__content">
-          <div className="flex items-center gap-4 text-primary" aria-hidden="true">
-            <span className="font-sora text-sm">02</span>
-            <span className="h-px w-10 bg-current opacity-60" />
-            <span className="text-[10px] font-semibold uppercase tracking-[0.24em]">AUDIOVISUAL / EDITING</span>
-          </div>
           <div className="v2-showreel__copy">
             <p className="v2-kicker">{t("commercial.case.showreel.category")}</p>
             <h2 id="home-showreel-title">{t("commercial.home.showreel.title")}</h2>
             <p>{t("commercial.case.showreel.summary")}</p>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-white/85">
-              {t("commercial.home.showreel.caseLine")}
-            </p>
             <Link to={`${pages.work[lang]}?filter=audiovisual`} className="v2-button v2-button--light">
               {t("commercial.home.showreel.cta")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="v3-campaigns" aria-labelledby="home-campaigns-title">
+        <div className="editorial-frame">
+          <Campaigns headingId="home-campaigns-title" />
         </div>
       </section>
 
@@ -99,10 +105,14 @@ export default function Home() {
           </div>
           <div className="v2-capabilities__list">
             {capabilities.map((item, index) => (
-              <article key={item}>
+              <article key={item.id}>
                 <span>0{index + 1}</span>
-                <h3>{t(`commercial.home.services.${item}.title`)}</h3>
-                <p>{t(`commercial.home.services.${item}.description`)}</p>
+                <h3>{t(`commercial.home.services.${item.id}.title`)}</h3>
+                <p>{t(`commercial.home.services.${item.id}.description`)}</p>
+                <Link to={`${pages.work[lang]}#${item.target}`} className="v2-text-link">
+                  {t(`commercial.home.services.${item.id}.link`)}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
               </article>
             ))}
           </div>
@@ -145,6 +155,22 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="v3-partner" aria-labelledby="home-partner-title">
+        <div className="editorial-frame">
+          <div>
+            <p className="v2-kicker">{t("commercial.partner.home.kicker")}</p>
+            <h2 id="home-partner-title">{t("commercial.partner.home.title")}</h2>
+          </div>
+          <div>
+            <p>{t("commercial.partner.description")}</p>
+            <Link to={`${pages.contact[lang]}?service=partner#brief`} className="v2-text-link">
+              {t("commercial.partner.cta")}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="v2-section v2-process" aria-labelledby="home-process-title">
         <div className="editorial-frame">
           <div className="v2-section-heading">
@@ -164,7 +190,7 @@ export default function Home() {
         <div className="editorial-frame">
           <div className="v2-section-heading">
             <div>
-              <p className="v2-kicker v2-kicker--purple">LAB / EXPERIMENTS</p>
+              <p className="v2-kicker v2-kicker--purple">{t("commercial.home.lab.kicker")}</p>
               <h2 id="home-lab-title">{t("commercial.home.lab.title")}</h2>
             </div>
             <p>{t("commercial.home.lab.description")}</p>
@@ -190,12 +216,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="v2-about-strip" aria-labelledby="home-about-title">
+      <section className="v2-about-strip v3-about" aria-labelledby="home-about-title">
         <div className="editorial-frame">
           <div className="v2-about-strip__content">
-            <figure className="v2-about-strip__portrait">
-              <img src="/IDEIA.webp" alt="" loading="lazy" />
-            </figure>
+            <ol className="v3-path v3-path--compact" aria-label={t("commercial.about.path.eyebrow")}>
+              {path.map((step) => (
+                <li key={step}>
+                  <span>{t(`commercial.about.path.${step}.when`)}</span>
+                  <strong>{t(`commercial.about.path.${step}.what`)}</strong>
+                </li>
+              ))}
+            </ol>
             <div>
               <h2 id="home-about-title">{t("commercial.about.title")}</h2>
               <p>{t("commercial.about.description")}</p>

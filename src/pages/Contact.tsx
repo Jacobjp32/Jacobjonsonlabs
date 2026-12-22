@@ -1,7 +1,9 @@
+import { ArrowUpRight } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import Layout from "@/components/Layout";
 import SectionHeading from "@/components/SectionHeading";
 import { useI18n } from "@/i18n";
+import { profiles } from "@/lib/routes";
 
 export default function Contact() {
   const { t } = useI18n();
@@ -23,6 +25,16 @@ export default function Contact() {
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">{t("commercial.contact.direct.eyebrow")}</p>
             <h2 className="mt-4 text-2xl">{t("commercial.contact.direct.title")}</h2>
             <p className="mt-4 max-w-md text-sm leading-6 text-muted-foreground">{t("commercial.contact.direct.description")}</p>
+            <ul className="v3-profiles">
+              {profiles.map((item) => (
+                <li key={item.href}>
+                  <a href={item.href} target="_blank" rel="noopener noreferrer me" className="v2-text-link">
+                    {item.label}
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </aside>
           <ContactForm />
         </div>

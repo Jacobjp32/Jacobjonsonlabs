@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const pt = JSON.parse(await readFile(new URL("../src/i18n/pt.json", import.meta.url), "utf8"));
 const en = JSON.parse(await readFile(new URL("../src/i18n/en.json", import.meta.url), "utf8"));
@@ -88,13 +89,26 @@ const schemaFor = (url, description) => ({
   ],
 });
 
-const headingFor = (id, lang) => {
-  const dict = dictionaries[lang];
-  if (id === "home") {
-    return `${dict["commercial.hero.title.line1"]} ${dict["commercial.hero.title.line2"]}`;
-  }
-  return dict[`commercial.seo.${id}.title`].replace(/\s+\|\s+.*$/, "");
+/** Trabalhos da página /work/, só com fatos que também estão visíveis nela. */
+const worksFor = (url, lang) => {
+  const d = dictionaries[lang];
+  const creator = { "@type": "Person", name: "Jacob Jonson Portela" };
+  const work = (type, id, name, description, extra = {}) => ({ "@type": type, "@id": `${url}#${id}`, name, description, creator, ...extra });
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    url,
+    name: d["commercial.seo.work.title"],
+    hasPart: [
+      work("CreativeWork", "stalpi", "STALPI 360", d["commercial.work.stalpi.summary"]),
+      work("CreativeWork", "bandeira-cravada", "Bandeira Cravada", d["commercial.av.bandeira.summary"], { sameAs: "https://www.youtube.com/watch?v=MvFCy0EIUWQ" }),
+      work("WebSite", "stalpi-site", d["commercial.work.stalpiSite.title"], d["commercial.work.stalpiSite.summary"]),
+      work("CreativeWork", "creativeos", "CreativeOS", d["commercial.lab.product.creativeos.description"]),
+    ],
+  };
 };
+
+const { render } = await import(pathToFileURL(path.resolve("node_modules/.ssr/entry-server.js")).href);
 
 const template = await readFile(path.join(distDir, "index.html"), "utf8");
 
@@ -137,8 +151,16 @@ for (const [id, route, lang] of pages) {
     /window\.__INITIAL_LANG__ = lang;/,
     `window.__INITIAL_LANG__ = "${lang}";`,
   );
-  const staticMain = `<main data-prerender-content="true" style="max-width:72rem;margin:0 auto;padding:7rem 1.25rem 4rem;color:#edf0f4;background:#0a0e18;font-family:system-ui,sans-serif"><p style="color:#d4a574;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase">JACOB JONSON LABS</p><h1 style="max-width:58rem;font-size:clamp(2.5rem,7vw,5.5rem);line-height:1;margin:1.5rem 0">${escapeHtml(headingFor(id, lang))}</h1><p style="max-width:48rem;color:#aeb4bf;font-size:1.1rem;line-height:1.7">${escapeHtml(description)}</p></main>`;
-  html = html.replace('<div id="root"></div>', `<div id="root">${staticMain}</div>`);
+  if (id === "home") {
+    html = html.replace("</head>", `  <link rel="preload" as="image" href="/hero-m.webp" media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/hero-1920.webp" imagesrcset="/hero-1440.webp 1440w, /hero-1920.webp 1920w" imagesizes="75vw" media="(min-width: 768px)" fetchpriority="high" />
+  </head>`);
+  }
+  if (id === "work") {
+    html = html.replace("</head>", `  <script type="application/ld+json">${JSON.stringify(worksFor(currentUrl, lang))}</script>\n  </head>`);
+  }
+  const body = await render(route);
+  html = html.replace('<div id="root"></div>', () => `<div id="root" data-route="${route}">${body}</div>`);
 
   const filePath = route === "/" ? path.join(distDir, "index.html") : path.join(distDir, route, "index.html");
   await mkdir(path.dirname(filePath), { recursive: true });

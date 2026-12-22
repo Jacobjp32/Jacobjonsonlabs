@@ -46,7 +46,7 @@ export default function Services() {
       <ServiceBlock
         id="web"
         number="01"
-        eyebrow="WEB DEVELOPMENT"
+        eyebrow={t("commercial.service.web.eyebrow")}
         title={t("commercial.service.web.title")}
         description={t("commercial.service.web.description")}
         items={groups.web.map((item) => t(`commercial.service.web.item.${item}`))}
@@ -63,7 +63,7 @@ export default function Services() {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-accent">SITE RESCUE</p>
             <h2 className="mt-5 max-w-2xl text-balance text-3xl leading-tight sm:text-5xl">{t("commercial.rescue.title")}</h2>
             <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg">{t("commercial.rescue.description")}</p>
-            <Link to={`${contact}#brief`} className="mt-9 inline-flex min-h-12 items-center justify-center gap-2 bg-accent px-6 font-semibold text-background">
+            <Link to={`${contact}?service=site-rescue#brief`} className="mt-9 inline-flex min-h-12 items-center justify-center gap-2 bg-accent px-6 font-semibold text-background">
               {t("commercial.rescue.cta")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -103,7 +103,7 @@ export default function Services() {
       <ServiceBlock
         id="automation"
         number="02"
-        eyebrow="WORKFLOW AUTOMATION"
+        eyebrow={t("commercial.service.automation.eyebrow")}
         title={t("commercial.service.automation.title")}
         description={t("commercial.service.automation.description")}
         items={groups.automation.map((item) => t(`commercial.service.automation.item.${item}`))}
@@ -119,7 +119,7 @@ export default function Services() {
       <ServiceBlock
         id="audiovisual"
         number="03"
-        eyebrow="AUDIOVISUAL"
+        eyebrow={t("commercial.service.audiovisual.eyebrow")}
         title={t("commercial.service.audiovisual.title")}
         description={t("commercial.service.audiovisual.description")}
         items={groups.audiovisual.map((item) => t(`commercial.service.audiovisual.item.${item}`))}
@@ -141,11 +141,11 @@ export default function Services() {
 
       <section className="border-y border-white/10 bg-card/25 py-20 lg:py-24">
         <div className="container grid gap-10 lg:grid-cols-[.7fr_1.3fr]">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-secondary">WHITE LABEL</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-secondary">{t("commercial.partner.eyebrow")}</p>
           <div>
             <h2 className="text-3xl sm:text-4xl">{t("commercial.partner.title")}</h2>
             <p className="mt-5 max-w-3xl text-base leading-7 text-muted-foreground">{t("commercial.partner.description")}</p>
-            <Link to={`${contact}#brief`} className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-secondary">
+            <Link to={`${contact}?service=partner#brief`} className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-secondary">
               {t("commercial.partner.cta")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

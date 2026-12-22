@@ -28,7 +28,7 @@ export default function ContactForm() {
   useEffect(() => {
     const service = new URLSearchParams(location.search).get("service");
     const mapped =
-      service === "web-development" ? "newSite" : service === "automation" ? "automation" : service === "video-editing" ? "video" : null;
+      service === "web-development" ? "newSite" : service === "automation" ? "automation" : service === "video-editing" ? "video" : service === "partner" ? "partner" : service === "site-rescue" ? "siteRescue" : null;
     if (!mapped) return;
     const label = t(`commercial.contact.service.${mapped}`);
     setForm((current) => (current.service === label ? current : { ...current, service: label }));
@@ -73,12 +73,11 @@ export default function ContactForm() {
   const selectClass =
     "h-12 w-full border border-white/14 bg-background/75 px-3 text-sm text-foreground focus:ring-2 focus:ring-primary";
 
+  // o registro no Netlify vem do formulário oculto em index.html
   return (
     <form
       name="contact"
       method="POST"
-      data-netlify="true"
-      data-netlify-honeypot="bot-field"
       onSubmit={onSubmit}
       className="border border-white/12 bg-card/55 p-5 sm:p-8"
     >
@@ -145,11 +144,10 @@ export default function ContactForm() {
             ))}
           </select>
         </Field>
-        <Field label={t("commercial.contact.field.deadline")} required htmlFor={fieldId("deadline")}>
+        <Field label={t("commercial.contact.field.deadline")} htmlFor={fieldId("deadline")}>
           <select
             id={fieldId("deadline")}
             name="deadline"
-            required
             value={form.deadline}
             onChange={(event) => update("deadline", event.target.value)}
             className={selectClass}

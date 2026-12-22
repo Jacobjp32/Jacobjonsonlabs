@@ -8,14 +8,12 @@ import { pages, type PageId } from "@/lib/routes";
 const copy = {
   web: {
     page: "webDevelopment" as PageId,
-    eyebrow: "WEB DEVELOPMENT",
     service: "web-development",
     items: ["landing", "institutional", "redesign", "responsive", "forms", "seo", "analytics", "deploy", "qa"],
     prefix: "commercial.service.web",
   },
   automation: {
     page: "automationDetail" as PageId,
-    eyebrow: "WORKFLOW AUTOMATION",
     service: "automation",
     items: ["forms", "sheets", "script", "dashboards", "pdf", "certificates", "emails", "internal", "reports", "integrations"],
     prefix: "commercial.service.automation",
@@ -33,7 +31,7 @@ export default function ServiceDetail({ service }: { service: "web" | "automatio
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             {t("commercial.nav.services")}
           </Link>
-          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.22em] text-primary">{config.eyebrow}</p>
+          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.22em] text-primary">{t(`${config.prefix}.eyebrow`)}</p>
           <h1 className="mt-4 max-w-4xl text-balance text-4xl leading-tight sm:text-6xl">{t(`${config.prefix}.title`)}</h1>
           <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{t(`commercial.seo.${config.page}.description`)}</p>
           <p className="mt-6 max-w-3xl text-base leading-7 text-foreground/78">{t(`${config.prefix}.description`)}</p>

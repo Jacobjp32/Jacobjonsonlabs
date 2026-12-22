@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { useI18n } from "@/i18n";
 import { applyNotFoundSeo, applyPageSeo } from "@/lib/seo";
-import { langFromPath, localizePath, navItems, pageFromPath, pages, type Lang, type PageId } from "@/lib/routes";
+import { langFromPath, localizePath, navItems, pageFromPath, pages, profiles, type Lang, type PageId } from "@/lib/routes";
 
 function LanguageSwitch() {
   const { lang, setLang, t } = useI18n();
@@ -22,7 +22,7 @@ function LanguageSwitch() {
         const service = new URLSearchParams(location.search).get("service");
         const keepService =
           service &&
-          ["web-development", "automation", "video-editing"].includes(service) &&
+          ["web-development", "automation", "video-editing", "partner", "site-rescue"].includes(service) &&
           pageFromPath(location.pathname) === "contact"
             ? `?service=${service}`
             : "";
@@ -193,7 +193,7 @@ function LanguageBanner() {
     const service = new URLSearchParams(location.search).get("service");
     const keepService =
       service &&
-      ["web-development", "automation", "video-editing"].includes(service) &&
+      ["web-development", "automation", "video-editing", "partner", "site-rescue"].includes(service) &&
       pageFromPath(location.pathname) === "contact"
         ? `?service=${service}`
         : "";
@@ -238,14 +238,19 @@ function Footer() {
           <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">{t("commercial.footer.description")}</p>
         </div>
         <nav aria-label={t("commercial.footer.navigation")} className="flex flex-wrap gap-x-5 gap-y-3 text-sm">
-          {navItems.slice(1).map((item) => (
+          {[...navItems.slice(1), { page: "contact" as const, labelKey: "commercial.nav.contact" }].map((item) => (
             <Link key={item.page} to={pages[item.page][lang]} className="text-foreground/65 transition hover:text-primary">
               {t(item.labelKey)}
             </Link>
           ))}
+          {profiles.map((item) => (
+            <a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer me" className="text-foreground/65 transition hover:text-primary">
+              {item.label}
+            </a>
+          ))}
         </nav>
       </div>
-      <div className="container mt-8 border-t border-white/8 pt-5 text-xs uppercase tracking-[0.16em] text-muted-foreground/70">
+      <div suppressHydrationWarning className="container mt-8 border-t border-white/10 pt-5 text-xs uppercase tracking-[0.16em] text-muted-foreground">
         © {new Date().getFullYear()} Jacob Jonson Labs · {t("commercial.footer.note")}
       </div>
     </footer>
@@ -263,11 +268,27 @@ export default function Layout({
 }) {
   const { lang, setLang, t } = useI18n();
   const location = useLocation();
+  const navigationType = useNavigationType();
 
   useEffect(() => {
     const pathLang = langFromPath(location.pathname);
     if (pathLang !== lang) setLang(pathLang);
   }, [lang, location.pathname, setLang]);
+
+  // ao trocar de página, começa do topo; com âncora, vai até o trecho pedido
+  useEffect(() => {
+    // carga inicial, recarregar e voltar: o navegador já sabe onde a pessoa estava
+    if (navigationType === "POP" && !location.hash) return;
+    let id = "";
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return;
+    }
+    const target = id ? document.getElementById(id) : null;
+    if (target) target.scrollIntoView({ behavior: "instant" as ScrollBehavior });
+    else if (!id) window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  }, [location.pathname, location.hash, navigationType]);
 
   useEffect(() => {
     if (unlisted) {

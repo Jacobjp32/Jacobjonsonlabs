@@ -56,3 +56,9 @@ export const localizePath = (pathname: string, lang: Lang) => {
   if (!page) return lang === "en" ? "/en/" : "/";
   return pages[page][lang];
 };
+
+/** Perfis públicos já declarados nos dados estruturados do site. */
+export const profiles = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/jacob-jonson-portela-742b9a128/" },
+  { label: "Instagram", href: "https://www.instagram.com/jacobjonsonportela/" },
+] as const;

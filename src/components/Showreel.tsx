@@ -66,8 +66,8 @@ export default function Showreel({ compact = false }: { compact?: boolean }) {
     <figure ref={figureRef} className={`cinematic-media ${compact ? "cinematic-media--compact" : ""}`}>
       <video
         ref={videoRef}
-        src={ready ? "/showreel.mp4" : undefined}
-        poster="/JACOBESTUDIO.webp"
+        src={ready ? "/reel-2026.mp4" : undefined}
+        poster="/reel-2026.webp"
         muted
         loop
         playsInline
@@ -83,7 +83,7 @@ export default function Showreel({ compact = false }: { compact?: boolean }) {
       </button>
       <figcaption>
         <span>{t("commercial.case.showreel.caption")}</span>
-        <span>00:00 — 00:06</span>
+        <span>00:16</span>
       </figcaption>
     </figure>
   );
